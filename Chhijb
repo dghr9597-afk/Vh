@@ -1,0 +1,49 @@
+-- [[ NINJA CUSTOM EXECUTOR UI (SNAPDRAGON 695 OPTIMIZED) ]] --
+-- แยกปุ่มเปิด/ปิดไปไว้ที่มุมขวาบน เพื่อไม่ให้ทับกับเมนูหลัก
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local LogService = game:GetService("LogService")
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "Ninja_Executor_Side"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+-- --- [ 🔴 ปุ่มเปิด/ปิด แยกตำแหน่งไปมุมขวาบน ] ---
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Size = UDim2.new(0, 45, 0, 45)
+ToggleBtn.Position = UDim2.new(1, -60, 0, 20) -- มุมขวาบน (หลบปุ่มเดิม)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+ToggleBtn.Text = "🥷"
+ToggleBtn.TextColor3 = Color3.fromRGB(0, 255, 150)
+ToggleBtn.TextSize = 20
+ToggleBtn.Font = Enum.Font.GothamBold
+ToggleBtn.Parent = ScreenGui
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 50) -- ทรงกลมเท่ๆ
+BtnCorner.Parent = ToggleBtn
+-- --- [ 🖥️หน้าต่างเมนูหลัก (Main UI) ] ---
+local ExecFrame = Instance.new("Frame")
+ExecFrame.Size = UDim2.new(0, 260, 0, 380)
+ExecFrame.Position = UDim2.new(0.5, 40, 0.4, -150) -- เยื้องขวาเล็กน้อยไม่ให้ทับตัวแรก
+ExecFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 22)
+ExecFrame.BorderSizePixel = 0
+ExecFrame.Active = true
+ExecFrame.Draggable = true -- ลากย้ายได้บนมือถือ
+ExecFrame.Visible = false -- เริ่มต้นปิดไว้
+ExecFrame.Parent = ScreenGui
+Instance.new("UICorner", ExecFrame).CornerRadius = UDim.new(0, 10)
+-- --- [ ✍️ช่องวางโค้ด / พิมพ์โค้ด (TextBox) ] ---
+local CodeInput = Instance.new("TextBox")
+CodeInput.Size = UDim2.new(1, -20, 0, 60)
+CodeInput.Position = UDim2.new(0, 10, 0, 15)
+CodeInput.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+CodeInput.Text = ""
+CodeInput.PlaceholderText = "วางโค้ดที่นี่..."
+CodeInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+CodeInput.TextXAlignment = Enum.TextXAlignment.Left
+CodeInput.TextYAlignment = Enum.TextYAlignment.Top
+CodeInput.Font = Enum.Font.Code
+CodeInput.TextSize = 12
+CodeInput.ClearTextOnFocus = false
+CodeInput.MultiLine = true -- พิมพ์ได้หลายบรรทัด
+CodeInput.Parent = ExecFrame
+Instance.new("UICorner", CodeInput).CornerRadius = UDim.new(0,
